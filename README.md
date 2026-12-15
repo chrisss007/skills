@@ -6,7 +6,7 @@ Des skills pour Claude Code et Codex, pour créer des sites qui apportent des cl
 
 Colle cette phrase dans Claude Code (le terminal, ou l'onglet Code de l'app Claude) ou dans Codex, en changeant le nom du skill :
 
-> Installe le skill palette-fibonacci depuis https://github.com/chrisss007/skills, puis dis-moi comment le lancer.
+> Installe le skill palette-fibonacci depuis https://github.com/chrisss007/skills dans mes skills, puis dis-moi comment le lancer.
 
 ## Les skills
 

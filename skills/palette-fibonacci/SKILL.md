@@ -36,7 +36,7 @@ Calcule les codes hex avec un petit script plutôt que de tête, et vérifie qu'
 Un site est dans le dossier : mets les 4 couleurs en variables (`--couleur-principale`, `--couleur-texte`, `--couleur-fond`, `--couleur-accent`) là où le site range ses couleurs, remplace les anciennes, et montre avant et après.
 Pas de site : donne le bloc CSS prêt à coller.
 
-Un seul contrôle : si le texte du bouton ne se lit pas bien sur l'accent, fonce un peu l'accent (luminosité 80, puis 70) et dis-le.
+Le bouton : texte blanc, en gras, assez gros (18 px ou plus). Un seul contrôle : contraste du blanc sur l'accent d'au moins 3 (l'exemple de la vidéo fait 3,3 : c'est bon). En dessous, fonce un peu l'accent (luminosité 80, puis 70) et dis-le.
 
 ## 4. Ce que tu rends
 

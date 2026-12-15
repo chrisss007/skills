@@ -13,7 +13,7 @@ Parle à la personne avec des mots simples, en tutoyant, et montre chaque couleu
 
 Une seule question : « Quelle teinte veux-tu pour ton site ? » Accepter un nom (« un bleu », « un vert sapin »), un code hex ou un nombre de 0 à 360.
 
-- Un nom ou un hex : le convertir en teinte H de 0 à 360 (mode HSB, aussi appelé HSV).
+- Un nom ou un hex : le convertir en teinte H de 0 à 360 (mode HSB, aussi appelé HSV). Repères : rouge 0, orange 30, jaune 55, vert 120, vert sapin 155, turquoise 175, bleu 215, violet 270, rose 330. Dire la teinte retenue.
 - La personne ne sait pas : proposer 3 teintes qui collent à son métier (par exemple bleu 215 pour la confiance, vert 150 pour la santé, terracotta 15 pour la cuisine), et la laisser choisir.
 - Un site existe déjà dans le dossier : lire sa couleur principale actuelle et proposer d'en garder la teinte.
 
@@ -44,10 +44,12 @@ Faire le calcul avec un petit script (Node ou Python) plutôt que de tête, et v
 Calculer le contraste (formule WCAG 2.1) et le montrer :
 
 - Texte sur fond : au moins 4,5. Sinon, baisser la luminosité du texte de 5 en 5 (55 → 50 → 45) jusqu'à 4,5, et le dire.
-- Texte du bouton (blanc ou couleur du texte) sur l'accent : au moins 4,5 pour un petit texte, 3 pour un gros bouton en gras. Sinon, foncer l'accent (B 89 → 80 → 72) en gardant sa teinte, et le dire.
+- Texte du bouton sur l'accent : essayer le blanc puis la couleur du texte, garder celui qui contraste le plus. Au moins 4,5 pour un petit texte, 3 pour un gros bouton en gras. Sinon, foncer l'accent par paliers de 5 (B 89 → 84 → 79…) en gardant sa teinte, jusqu'à passer, et le dire.
 - Principale sur fond : sert aux titres et aux blocs, pas au petit texte. Si elle passe sous 3, ne pas l'utiliser pour du texte.
 
-Donner un avis honnête : si l'accent jure avec le métier (un rouge vif pour une clinique, par exemple), le signaler et proposer la teinte voisine (H + 144 ± 10).
+Donner un avis honnête : si l'accent jure avec le métier ou avec la principale (un rouge vif pour une clinique, un violet avec un vert sapin), le dire et proposer 2 autres accents à comparer : la teinte opposée (H + 180) et une teinte chaude ou froide proche du métier. La personne choisit ; la règle Fibonacci reste celle par défaut.
+
+La principale (S 55, B 89) est claire : elle sert aux titres en gros, aux blocs et aux fonds de section, jamais au petit texte.
 
 ## 4. Poser la palette en 60, 30, 10
 

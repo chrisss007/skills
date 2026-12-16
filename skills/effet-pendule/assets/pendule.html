@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Effet pendule</title>
+<!-- Effet pendule (skill effet-pendule de Christopher Teghunian).
+     Un badge pend au bout d'un fil et se balance. À chaque passage, le fil remplace la phrase :
+     d'un côté du fil l'ancienne, de l'autre la nouvelle. Ne modifie pas ce fichier : tout se règle dans reglages.js.
+     Contrat de rendu : window.__duree, window.__pret, window.__rendre(t). Tout se calcule depuis t (pas d'animation CSS). -->
+<script src="reglages.js"></script>
+<style>
+  @font-face { font-family: 'Titre'; src: url('BricolageGrotesque-ExtraBold-latin.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #fond { position: absolute; inset: 0; }
+  #grain { position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  #haut { position: absolute; top: 196px; left: 0; right: 0; display: flex; justify-content: center; }
+  #haut img { max-width: 360px; max-height: 70px; }
+  #haut span { font-family: 'Titre', sans-serif; font-weight: 800; font-size: 54px; letter-spacing: -0.03em; }
+  .couche { position: absolute; inset: 0; }
+  .texte { position: absolute; left: 0; right: 0; top: 925px; transform: translateY(-50%);
+    font-family: 'Titre', sans-serif; font-weight: 800; text-align: center; letter-spacing: -0.04em; line-height: .9; }
+  .texte div { white-space: nowrap; }
+  #fil { position: absolute; left: 540px; top: -960px; width: 0; height: 0; }
+  #corde { position: absolute; left: -2.5px; top: 0; width: 5px; }
+  #badge { position: absolute; width: 196px; height: 196px; left: -98px; border-radius: 50px; transform-origin: 50% 0%;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.10), 0 24px 44px rgba(0, 0, 0, .35);
+    display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #badge img { max-width: 124px; max-height: 124px; }
+  #badge span { font-family: 'Titre', sans-serif; font-weight: 800; font-size: 110px; letter-spacing: -0.04em; }
+  #pied { position: absolute; left: 0; right: 0; top: 1608px; text-align: center; font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+  #pied .l1 { font-weight: 700; font-size: 30px; letter-spacing: .16em; }
+  #pied .l2 { font-weight: 500; font-size: 27px; margin-top: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+<div id="fond"></div>
+<div id="grain"></div>
+<div id="haut"></div>
+<div class="couche" id="cAncien"><div class="texte" id="tAncien"></div></div>
+<div class="couche" id="cNouveau"><div class="texte" id="tNouveau"></div></div>
+<div id="fil"><div id="corde"></div><div id="badge"></div></div>
+<div id="pied"><div class="l1" id="pied1"></div><div class="l2" id="pied2"></div></div>
+
+<script>
+  const R = window.REGLAGES;
+  const C = R.couleurs;
+  const P = R.phrases, N = P.length;
+  const BAL = R.secondesParPhrase || 1.2;   // un balancement = une phrase
+  window.__duree = N * BAL;                 // la dernière phrase repart sur la première : la vidéo boucle
+  // Fin de chaque balancement : le fil est au bout de sa course, la phrase k + 1 est entière (planche de contrôle).
+  window.__finsDeCourse = Array.from({ length: N }, (_, k) => k * BAL + BAL * 0.97);
+  // Géométrie : pivot une demi-hauteur au-dessus de l'image, badge à 60 % de la hauteur.
+  const PIVOT = { x: 540, y: -960 };
+  const LONG = 2110;
+  const Y_TEXTE = 925;
+  const LARGEUR_MAX = 700;                  // la ligne la plus large de toutes les phrases fait 700 px
+  const A = Math.atan((LARGEUR_MAX / 2 + 20) / (Y_TEXTE - 125 - PIVOT.y)); // aux extrêmes, le fil dépasse le texte
+
+  const $ = (id) => document.getElementById(id);
+  $('fond').style.background = `radial-gradient(95% 60% at 45% 45%, ${C.fondClair} 0%, ${C.fond} 55%, ${C.fondSombre} 100%)`;
+  $('corde').style.background = C.fil;
+  $('badge').style.background = C.badge;
+  $('pied').style.color = C.details;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('haut').innerHTML = R.logoHaut ? `<img src="${esc(R.logoHaut)}" alt="">` : `<span style="color:${C.details}">${esc(R.marque || '')}</span>`;
+  $('badge').innerHTML = R.logoBadge ? `<img src="${esc(R.logoBadge)}" alt="">` : `<span style="color:${C.lettreBadge || C.details}">${esc((R.marque || '?').trim()[0])}</span>`;
+  $('pied1').textContent = R.pied || '';
+  $('pied2').textContent = R.site || '';
+
+  const tA = $('tAncien'), tN = $('tNouveau'), cA = $('cAncien'), cN = $('cNouveau'), fil = $('fil'), badge = $('badge');
+  $('corde').style.height = (LONG - 98 + 4) + 'px';
+  badge.style.top = (LONG - 98) + 'px';
+  const html = (p) => p.map((l) => `<div><span>${esc(l)}</span></div>`).join('');
+  const couleur = (i) => (i % 2 === 0 ? C.texte1 : C.texte2);   // les phrases alternent deux couleurs
+
+  window.__pret = (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+    tA.style.fontSize = '100px';
+    let large = 0;
+    for (const p of P) { tA.innerHTML = html(p); for (const d of tA.querySelectorAll('span')) large = Math.max(large, d.getBoundingClientRect().width); }
+    tA.style.fontSize = tN.style.fontSize = Math.floor(100 * LARGEUR_MAX / large) + 'px';
+    window.__rendre(0);
+  })();
+
+  let dernier = -1;
+  window.__rendre = (t) => {
+    t = ((t % window.__duree) + window.__duree) % window.__duree;
+    const th = A * Math.cos(Math.PI * t / BAL);          // th > 0 : badge à droite
+    const vit = -A * Math.sin(Math.PI * t / BAL);
+    fil.style.transform = `rotate(${-th}rad)`;
+    badge.style.transform = `rotate(${vit * .35}rad)`;  // le badge traîne un peu derrière le fil
+
+    const k = Math.min(N - 1, Math.floor(t / BAL));
+    if (k !== dernier) {
+      tA.innerHTML = html(P[k]); tA.style.color = couleur(k);
+      tN.innerHTML = html(P[(k + 1) % N]); tN.style.color = couleur((k + 1) % N);
+      dernier = k;
+    }
+    // Le côté déjà balayé par le fil montre la phrase suivante.
+    const x = (y) => PIVOT.x + (y - PIVOT.y) * Math.tan(th);
+    const x0 = x(0), x1 = x(1920);
+    const droite = `polygon(${x0}px 0, 1080px 0, 1080px 1920px, ${x1}px 1920px)`;
+    const gauche = `polygon(0 0, ${x0}px 0, ${x1}px 1920px, 0 1920px)`;
+    const versGauche = k % 2 === 0;
+    cN.style.clipPath = versGauche ? droite : gauche;
+    cA.style.clipPath = versGauche ? gauche : droite;
+  };
+</script>
+</body>
+</html>

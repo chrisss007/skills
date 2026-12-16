@@ -12,6 +12,7 @@ Colle cette phrase dans Claude Code (le terminal, ou l'onglet Code de l'app Clau
 
 | Skill | Ce qu'il fait |
 |---|---|
+| [effet-pendule](skills/effet-pendule/SKILL.md) | L'effet pendule de la vidéo : un badge au bout d'un fil qui change ta phrase à chaque passage, avec tes phrases, tes couleurs et ton logo, rendu en vidéo verticale pour Instagram. |
 | [palette-fibonacci](skills/palette-fibonacci/SKILL.md) | Les 4 couleurs de ton site avec la suite de Fibonacci, comme dans la vidéo, posées en 60, 30, 10 avec l'accent sur le bouton de rendez-vous. |
 
 Plus de ressources : https://ressources-chris.tableau-de-bord-chris.workers.dev

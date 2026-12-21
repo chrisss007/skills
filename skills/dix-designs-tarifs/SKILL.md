@@ -1,6 +1,6 @@
 ---
 name: dix-designs-tarifs
-description: Poser sur un site une des 10 sections de tarifs animées de la vidéo de Christopher Teghunian (dégradé liquide, tickets à détacher, dossiers qui s'ouvrent, couches de verre, fleurs qui tournent, vinyles, cartes bancaires, escalier de prix, compteur de voiture de course, onde audio), avec les vrais prix, les couleurs et les polices du site. Utiliser quand on dit « BEAUTÉ », « les 10 designs de tarifs », « refais ma page de prix », « une section de tarifs qui sort du lot », ou qu'on cite un de ces designs.
+description: Poser sur un site une des 10 sections de tarifs animées de la vidéo de Christopher Teghunian (dégradé liquide, tickets à détacher, dossiers qui s'ouvrent, couches de verre, fleurs qui tournent, vinyles, cartes bancaires, escalier de prix, compteur de voiture de course, onde audio), avec les vrais prix, les couleurs et les polices du site. Utiliser quand on dit « BEAUTÉ », « les 10 designs de tarifs », « refais ma page de prix », « une section de tarifs qui sort du lot », qu'on cite un de ces designs, ou qu'on demande le prompt d'un design.
 ---
 
 # Les 10 designs de tarifs
@@ -27,7 +27,8 @@ Chaque design est un fichier du dossier `designs/`, à côté de ce SKILL.md. To
 1. Un site est dans le dossier : lis son code. Trouve ses formules, ses prix, ses couleurs, ses polices, ses arrondis et sa façon d'écrire (tu ou vous) : le titre et les boutons du design se réécrivent dans ce ton.
 2. La personne a cité un design : prends celui-là. Sinon, propose les 2 qui vont le mieux à son métier, avec une raison courte, et demande lequel. Elle peut tous les voir en ouvrant `designs/index.html` dans son navigateur.
 3. Prix qui dépend d'une quantité (heures, places, crédits) : le n° 10. Formules fixes : les autres.
-4. Pas de site : demande le métier, les formules et les prix, puis rends une page HTML seule.
+4. La personne veut seulement le prompt d'un design, pour une autre IA : donne-lui celui de `prompts.md`, en remplissant les crochets que tu connais.
+5. Pas de site : demande le métier, les formules et les prix, puis rends une page HTML seule.
 
 ## 2. Les vraies informations
 

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Couches de verre</title>
+<!-- Design 4 sur 10 : Couches de verre. Skill dix-designs-tarifs, Christopher Teghunian, Tint Studio.
+     Tout tient dans la section .tarifs et dans le <style>. Les noms, prix et lignes sont des exemples à remplacer. -->
+<style>
+body { margin: 0; }
+/* Couleurs et polices : à remplacer par celles du site. */
+.tarifs { --fond: radial-gradient(circle at 50% 0, #2A2560, #0B0D1D 60%); --texte: #fff; --accent: #A99BFF; --creux: #1D2140; --bouton: #0E1020; --sur-accent: #0B0D1D; --sur-bouton: #0B0D1D; --police: system-ui, -apple-system, "Segoe UI", sans-serif; --police-titre: Georgia, "Times New Roman", serif; }
+.tarifs,  .tarifs * { box-sizing: border-box; margin: 0; padding: 0; }
+.tarifs { position: relative; overflow: hidden; width: 100%; max-width: none; margin: 0; padding: clamp(56px, 8vw, 104px) 20px; background: var(--fond); color: var(--texte); font-family: var(--police); line-height: 1.4; }
+.tarifs__in { position: relative; max-width: 1080px; margin: 0 auto; }
+.tarifs__tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: clamp(32px, 5vw, 56px); }
+.tarifs h2,  .tarifs h3,  .tarifs p,  .tarifs li,  .tarifs label { color: inherit; font-family: inherit; }
+.tarifs h2 { font-size: clamp(34px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+.tarifs h2 em { font-family: var(--police-titre); font-weight: 500; }
+.tarifs ul { list-style: none; }
+.tarifs li { font-size: 16px; line-height: 1.75; }
+.tarifs li::before { content: "✓"; margin-right: 10px; }
+.tarifs a,  .tarifs button { font: inherit; color: inherit; }
+.tarifs :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.tarifs .duree { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--creux); }
+.tarifs .duree button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: none; font-size: 15px; font-weight: 700; cursor: pointer; }
+.tarifs .duree button[aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); }
+.tarifs .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.tarifs .offre { position: relative; }
+.tarifs .nom { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.tarifs .prix { margin: 14px 0 18px; font-size: clamp(42px, 4.6vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tarifs .prix small { margin-left: 6px; font-size: 16px; font-weight: 500; letter-spacing: 0; opacity: .7; }
+.tarifs .bouton { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--bouton); color: var(--sur-bouton); font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+@media (max-width: 760px){ .tarifs .grille { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (prefers-reduced-motion: reduce){ .tarifs *,  .tarifs *::before,  .tarifs *::after { animation: none !important; transition: none !important; } }
+
+/* Couches de verre */
+.tarifs h2 span { color: #A99BFF; }
+.tarifs .offre { --teinte: #3FD0FF; padding: 12px 28px 32px; border: 1px solid #2C3160; border-radius: 22px; background: linear-gradient(160deg, #1B1F3F, #11142B); transition: border-color .3s; }
+.tarifs .offre:nth-child(2) { --teinte: #A08FFF; }
+.tarifs .offre:nth-child(3) { --teinte: #FF7AC8; }
+.tarifs .pile { display: block; width: 210px; height: 190px; margin: 0 auto; }
+.tarifs .pile path { fill: var(--teinte); fill-opacity: .3; stroke: var(--teinte); stroke-width: 2.5; stroke-linejoin: round; transform: translateY(calc(var(--n) * 8px)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.tarifs .offre.est-active { border-color: var(--teinte); }
+.tarifs .offre.est-active .pile path { transform: translateY(calc(var(--n) * 27px)); }
+.tarifs .offre ul { margin-top: 20px; color: #C3C8EC; }
+.tarifs .bouton { background: var(--teinte); }
+</style>
+</head>
+<body>
+<section class="tarifs couches-de-verre" data-actif="1" data-duree="mois">
+<div class="tarifs__in">
+<header class="tarifs__tete"><h2>Empile les <span>couches</span></h2><div class="duree" role="group" aria-label="Durée de paiement"><button type="button" data-duree="mois" aria-pressed="true">Par mois</button><button type="button" data-duree="an" aria-pressed="false">Par an</button></div></header>
+<div class="grille">
+<article class="offre"><svg class="pile" viewBox="0 0 200 180" aria-hidden="true"><path style="--n:1.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:0.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:-0.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:-1.5" d="M100 55 L170 90 L100 125 L30 90 Z"/></svg><h3 class="nom">Base</h3><p class="prix"><span data-mois="29" data-an="23">29&nbsp;€</span><small>/ mois</small></p><a class="bouton" href="#">Choisir</a><ul><li>1 site</li><li>3 pages</li><li>Support par mail</li></ul></article>
+<article class="offre"><svg class="pile" viewBox="0 0 200 180" aria-hidden="true"><path style="--n:1.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:0.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:-0.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:-1.5" d="M100 55 L170 90 L100 125 L30 90 Z"/></svg><h3 class="nom">Double</h3><p class="prix"><span data-mois="59" data-an="47">59&nbsp;€</span><small>/ mois</small></p><a class="bouton" href="#">Choisir</a><ul><li>3 sites</li><li>10 pages</li><li>Support en 24 h</li></ul></article>
+<article class="offre"><svg class="pile" viewBox="0 0 200 180" aria-hidden="true"><path style="--n:1.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:0.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:-0.5" d="M100 55 L170 90 L100 125 L30 90 Z"/><path style="--n:-1.5" d="M100 55 L170 90 L100 125 L30 90 Z"/></svg><h3 class="nom">Totale</h3><p class="prix"><span data-mois="99" data-an="79">99&nbsp;€</span><small>/ mois</small></p><a class="bouton" href="#">Choisir</a><ul><li>Sites illimités</li><li>Boutique en ligne</li><li>Support dédié</li></ul></article>
+</div>
+</div>
+<script>
+(() => {
+  const s = document.currentScript.closest('.tarifs'), offres = [...s.querySelectorAll('.offre')];
+  // Offre active : celle qu'on survole, qu'on touche ou qu'on atteint au clavier. Au départ : data-actif.
+  const activer = (i) => { offres.forEach((o, k) => o.classList.toggle('est-active', k === i)); s.style.setProperty('--i', i); s.dispatchEvent(new CustomEvent('offre', { detail: i })); };
+  // Une offre qui est un bouton se choisit au clic seulement, le survol ne change pas le choix.
+  offres.forEach((o, i) => (o.matches('button') ? ['click'] : ['pointerenter', 'focusin', 'click']).forEach((e) => o.addEventListener(e, () => activer(i))));
+  // Mois ou année : chaque prix porte data-mois et data-an.
+  s.querySelectorAll('.duree button').forEach((b) => b.addEventListener('click', () => {
+    s.dataset.duree = b.dataset.duree;
+    s.querySelectorAll('.duree button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    s.querySelectorAll('[data-mois]').forEach((p) => { p.textContent = p.dataset[b.dataset.duree] + '\u00a0€'; });
+    s.dispatchEvent(new CustomEvent('duree'));
+  }));
+
+  activer(+s.dataset.actif || 0);
+})();
+</script>
+</section>
+</body>
+</html>

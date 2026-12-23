@@ -12,6 +12,7 @@ Colle cette phrase dans Claude Code (le terminal, ou l'onglet Code de l'app Clau
 
 | Skill | Ce qu'il fait |
 |---|---|
+| [cinq-transitions-page](skills/cinq-transitions-page/SKILL.md) | Les 5 transitions de page de la vidéo (l'objet qui balaie, le lever de rideau, la mosaïque de pixels, le bloc de couleur, la fenêtre), posées sur ton site avec tes couleurs et ton produit. Avec [un prompt à copier par transition](skills/cinq-transitions-page/prompts.md). |
 | [dix-designs-tarifs](skills/dix-designs-tarifs/SKILL.md) | Les 10 sections de tarifs animées de la vidéo (tickets, vinyles, compteur, onde audio…), posées sur ton site avec tes prix, tes couleurs et tes polices. Avec [un prompt à copier par design](skills/dix-designs-tarifs/prompts.md). |
 | [dix-details-pro](skills/dix-details-pro/SKILL.md) | Les 10 détails de la vidéo qui font passer un site fait avec l'IA d'amateur à pro, vérifiés et corrigés sur ton site, plus les 10 phrases à copier dans ton IA. |
 | [effet-pendule](skills/effet-pendule/SKILL.md) | L'effet pendule de la vidéo : un badge au bout d'un fil qui change ta phrase à chaque passage, avec tes phrases, tes couleurs et ton logo, rendu en vidéo verticale pour Instagram. |

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Démo</title>
+<script>
+// Démo seulement : l'effet vient de l'adresse (?effet=rideau&p=1). Sur un vrai site, une seule ligne suffit (voir SKILL.md).
+var q = new URLSearchParams(location.search), E = q.get("effet") || "rideau", P = q.get("p") === "2" ? 2 : 1;
+var REGL = { objet: 'data-couleur="#F59A1B"', rideau: 'data-couleur="#0A0A0A"', mosaique: '', couleur: 'data-couleur="#E10A2A"', fenetre: 'data-couleur="#0D0E12"' };
+document.documentElement.className = E + " p" + P;
+document.write('<script src="../transitions.js" data-effet="' + E + '" ' + (REGL[E] || "") + '><\/script>');
+</script>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:var(--f,"Helvetica Neue",Arial,sans-serif);background:var(--fond);color:var(--texte);overflow:hidden}
+.page{position:relative;height:100vh;padding:clamp(18px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:2;font-size:clamp(14px,1.4vw,18px)}
+nav b{letter-spacing:-.01em;font-size:1.2em}
+a{color:inherit}
+.va{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:var(--r,999px);background:var(--bouton);color:var(--sur);text-decoration:none;font-weight:700;font-size:clamp(15px,1.4vw,18px)}
+.va:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bas{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+h1{font-weight:var(--g,700);font-size:clamp(46px,11vw,168px);line-height:.9;letter-spacing:-.045em}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.objet{--g:900}.objet.p1{--fond:#FFE3B0;--texte:#7A2B00;--bouton:#7A2B00;--sur:#FFE3B0}.objet.p2{--fond:#FF6B4A;--texte:#FFF3DF;--bouton:#FFF3DF;--sur:#A52A10}
+.rideau{--f:Didot,"Bodoni 72",Georgia,serif;--g:400;--r:0}.rideau.p1{--fond:#EFEDE8;--texte:#161513;--bouton:#161513;--sur:#EFEDE8}.rideau.p2{--fond:#1F3A44;--texte:#fff;--bouton:#fff;--sur:#14262D}
+.mosaique{--g:600;--r:8px}.mosaique.p1{--fond:#F4F2EC;--texte:#101010;--bouton:#1B3BFF;--sur:#fff}.mosaique.p2{--fond:#101010;--texte:#F4F2EC;--bouton:#FFB300;--sur:#101010}
+.couleur{--g:900;--r:0}.couleur h1{font-style:italic;text-transform:uppercase}.couleur.p1{--fond:#F3F0EA;--texte:#111;--bouton:#E10A2A;--sur:#fff}.couleur.p2{--fond:#141416;--texte:#fff;--bouton:#E10A2A;--sur:#fff}
+.fenetre{--g:500}.fenetre.p1{--fond:#17181D;--texte:#F1ECE4;--bouton:#F1ECE4;--sur:#17181D}.fenetre.p2{--fond:#C9A27C;--texte:#241509;--bouton:#241509;--sur:#F6E9DB}
+</style></head>
+<body><div class="page"><svg class="art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<nav><b></b><a class="va" href="#"></a></nav><div class="bas"><h1></h1></div></div>
+<script>
+function fruit(c1, c2, c3) { var q = ""; for (var a = 0; a < 360; a += 45) q += '<path d="M0-14-46-118Q0-156 46-118Z" fill="' + c3 + '" stroke="' + c3 + '" stroke-width="10" stroke-linejoin="round" transform="rotate(' + a + ')"/>'; return '<circle r="184" fill="' + c1 + '"/><circle r="168" fill="' + c2 + '"/>' + q; }
+function pixels(n, k) { var s = "", c = ["#1B3BFF", "#FF4B1F", "#0FA958", "#FFB300", "#F59AE0"], v = 7; function h() { v = v * 16807 % 2147483647; return v / 2147483647; } for (var i = 0; i < n; i++) { var x = 560 + h() * 700, y = 400 + Math.sin(x / 110 + k) * 130 + (h() - .5) * 150; s += '<rect x="' + (x / 20 | 0) * 20 + '" y="' + (y / 20 | 0) * 20 + '" width="20" height="20" fill="' + c[h() * 5 | 0] + '"/>'; } return s; }
+var S = {
+ objet: [["Zeste", "Orange", "Voir le pamplemousse", '<g transform="translate(900 380) rotate(12)">' + fruit("#F07F09", "#FFE9BF", "#FF9D1E") + '</g><g transform="translate(1190 690) scale(.55)">' + fruit("#F07F09", "#FFE9BF", "#FF9D1E") + "</g>"],
+         ["Zeste", "Pample&shy;mousse", "Voir l'orange", '<g transform="translate(900 330) rotate(-8) scale(1.1)">' + fruit("#FFC27A", "#FFE9DC", "#E8304A") + "</g>"]],
+ rideau: [["Atelier Cèdre", "Nos maisons", "La maison du lac", '<g fill="#D9D4C9"><path d="M700 170h230v360H700z"/><path d="M960 170h270v220H960z" fill="#B9B2A3"/><path d="M960 420h270v240H960z" fill="#8D8778"/></g>'],
+          ["Atelier Cèdre", "La maison du lac", "Nos maisons", '<defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#27343F"/><stop offset=".55" stop-color="#D88F62"/><stop offset=".56" stop-color="#35525C"/><stop offset="1" stop-color="#0F1E25"/></linearGradient></defs><path fill="url(#c)" d="M0 0h1280v800H0z"/><path d="M0 440 210 300l150 90 190-170 230 200 170-110 330 130z" fill="#1B2A33"/><path d="M640 330h420v18H640zM670 348h360v92H670z" fill="#0D1519"/><path d="M690 362h140v78H690zM846 362h164v78H846z" fill="#FFCF87"/><path d="M690 450h140v60H690zM846 450h164v46H846z" fill="#FFCF87" opacity=".25"/>']],
+ mosaique: [["Studio Pixel", "On fabrique", "Le studio", pixels(230, 0)], ["Studio Pixel", "Le studio", "Retour", pixels(620, 2)]],
+ couleur: [["Écurie 27", "Saison", "Le pilote", '<g stroke="#E10A2A" stroke-width="26" fill="none"><path d="M640 640c-60-190 40-330 210-330s120 170 260 150 150-210 40-270-330-60-480 20"/></g><path d="M600 640h90" stroke="#111" stroke-width="14"/>'],
+           ["Écurie 27", "Pilote", "La saison", '<g transform="translate(900 380)"><path d="M-230 60C-240-130-110-230 40-230S270-120 270 40l-20 150H-120Z" fill="#E10A2A"/><path d="M-222 20C-190-70 60-90 110-60s30 120 0 130S-190 110-222 90Z" fill="#0B0B0D"/><path d="M-190 20C-150-30 30-50 80-34" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".7"/><path d="M130-215 250-90" stroke="#fff" stroke-width="22"/></g>']],
+ fenetre: [["Brûlerie Nord", "Le grain", "La torréfaction", '<g transform="translate(930 390) rotate(24)"><ellipse rx="190" ry="260" fill="#6B4226"/><path d="M10-256C-80-120 90 60-10 256" stroke="#2E1A0D" stroke-width="22" fill="none"/></g>'],
+           ["Brûlerie Nord", "La torré&shy;faction", "Le grain", '<g transform="translate(910 380)"><circle r="270" fill="#A9794F"/><circle r="205" fill="#7A4A28"/><circle r="140" fill="#4B2A14"/><path d="M-60-20c40-60 100-40 120 10" stroke="#C9A27C" stroke-width="10" fill="none" stroke-linecap="round"/></g>']]
+}[E][P - 1];
+document.querySelector(".art").innerHTML = S[3]; if (innerWidth < innerHeight) document.querySelector(".art").setAttribute("viewBox", "680 0 420 800"); document.querySelector("nav b").textContent = S[0]; document.querySelector("h1").innerHTML = S[1];
+var v = document.querySelector(".va"); v.textContent = S[2]; v.href = "?effet=" + E + "&p=" + (3 - P) + (q.get("auto") ? "&auto=1" : "");
+if (q.get("auto")) setTimeout(function () { v.click(); }, 2600);   // dans la galerie, la démo tourne toute seule
+</script></body></html>

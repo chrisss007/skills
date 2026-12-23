@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les 5 transitions de page</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#F5F1EE;color:#0B0B0F;font-family:system-ui,sans-serif;line-height:1.5}main{max-width:1080px;margin:0 auto;padding:clamp(28px,6vw,72px) 20px}
+h1{margin:0;font:500 clamp(38px,6vw,68px)/1.05 Georgia,serif;letter-spacing:-.03em}.aide{margin:14px 0 0;font-size:18px;max-width:620px}section{margin-top:clamp(44px,7vw,84px)}
+h2{margin:0 0 16px;font:500 clamp(27px,4vw,40px)/1.1 Georgia,serif;letter-spacing:-.02em}iframe{display:block;width:100%;aspect-ratio:16/10;border:0;border-radius:14px;background:#ddd}
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:16px}button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#0B0B0F;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+a{color:inherit;font-weight:700}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}details{width:100%}pre{margin:0;padding:18px;border-radius:12px;background:#fff;white-space:pre-wrap;font:15px/1.55 system-ui,sans-serif}:focus-visible{outline:3px solid #2146FF;outline-offset:3px}</style></head>
+<body><main><h1>Les 5 transitions de page</h1><p class="aide">Les démos tournent toutes seules. Choisis celle que tu veux, puis copie son prompt, ou demande-la au skill.</p>
+<section><h2>1. L&#x27;objet qui balaie</h2><iframe src="page.html?effet=objet&amp;auto=1" title="Démo : L&#x27;objet qui balaie" loading="lazy"></iframe>
+<div class="barre"><button type="button">Copier le prompt</button><a href="page.html?effet=objet" target="_blank">Essayer en grand</a><details><summary>Lire le prompt</summary><pre>Ajoute une transition entre les pages de mon site, dans le style « L&#x27;objet qui balaie ».
+
+MES INFORMATIONS (à remplir)
+- Mon site : [HTML SIMPLE, WORDPRESS, NEXT, AUTRE]
+- L&#x27;image de mon produit, détourée (PNG ou SVG) : [FICHIER]
+- La couleur derrière : [COULEUR]
+
+L&#x27;EFFET
+Mon produit recouvre tout l&#x27;écran, puis il s&#x27;écarte et on voit la page suivante.
+Au clic, des dizaines de copies de l&#x27;image arrivent des bords en tournant et se posent en quinconce, serrées, jusqu&#x27;à cacher toute la page : 0,9 s, départ rapide et arrivée douce, les bords d&#x27;abord et le centre en dernier. Un aplat de ma couleur bouche les petits trous à la fin.
+Sur la page d&#x27;arrivée, les copies repartent vers les bords en tournant, le centre d&#x27;abord : 0,85 s.
+
+RÈGLES
+- La transition a deux moitiés : la page de départ se couvre au clic, puis la page d&#x27;arrivée se découvre. La page d&#x27;arrivée ne doit jamais s&#x27;afficher un instant avant d&#x27;être couverte.
+- JavaScript et CSS simples, sans bibliothèque. Site à plusieurs pages : garde la vraie navigation et retiens le passage avec sessionStorage, dans un script du &lt;head&gt;. Site en React, Next ou Vue : couvre, change de page avec le routeur, puis découvre.
+- Seulement sur les liens internes. Ne touche pas aux ancres, aux liens externes, aux téléchargements, ni aux clics avec Cmd, Ctrl ou Maj.
+- Le bouton Retour marche, et aucune couche ne reste bloquée à l&#x27;écran. Si le script échoue, le lien ouvre quand même la page.
+- Avec « prefers-reduced-motion », aucune animation : la page change normalement.
+- Même effet sur ordinateur et à 375 px de large.
+- Ne change rien d&#x27;autre sur mon site. S&#x27;il manque une information, demande-la-moi.</pre></details></div></section>
+<section><h2>2. Le lever de rideau</h2><iframe src="page.html?effet=rideau&amp;auto=1" title="Démo : Le lever de rideau" loading="lazy"></iframe>
+<div class="barre"><button type="button">Copier le prompt</button><a href="page.html?effet=rideau" target="_blank">Essayer en grand</a><details><summary>Lire le prompt</summary><pre>Ajoute une transition entre les pages de mon site, dans le style « Le lever de rideau ».
+
+MES INFORMATIONS (à remplir)
+- Mon site : [HTML SIMPLE, WORDPRESS, NEXT, AUTRE]
+- La couleur du rideau : [COULEUR, ou noir #0A0A0A]
+- Le nom à afficher : le texte du lien cliqué
+
+L&#x27;EFFET
+Le nom du projet reste seul sur fond noir, puis l&#x27;image monte derrière.
+Au clic, un rideau uni monte du bas et couvre l&#x27;écran en 0,75 s. Le nom de la page suivante sort d&#x27;une ligne invisible, au centre, dans la police de mes titres. Il reste seul 0,65 s.
+Sur la page d&#x27;arrivée, le rideau se retire par le haut en 0,9 s : la page se découvre en commençant par le bas, et le nom monte en s&#x27;effaçant.
+
+RÈGLES
+- La transition a deux moitiés : la page de départ se couvre au clic, puis la page d&#x27;arrivée se découvre. La page d&#x27;arrivée ne doit jamais s&#x27;afficher un instant avant d&#x27;être couverte.
+- JavaScript et CSS simples, sans bibliothèque. Site à plusieurs pages : garde la vraie navigation et retiens le passage avec sessionStorage, dans un script du &lt;head&gt;. Site en React, Next ou Vue : couvre, change de page avec le routeur, puis découvre.
+- Seulement sur les liens internes. Ne touche pas aux ancres, aux liens externes, aux téléchargements, ni aux clics avec Cmd, Ctrl ou Maj.
+- Le bouton Retour marche, et aucune couche ne reste bloquée à l&#x27;écran. Si le script échoue, le lien ouvre quand même la page.
+- Avec « prefers-reduced-motion », aucune animation : la page change normalement.
+- Même effet sur ordinateur et à 375 px de large.
+- Ne change rien d&#x27;autre sur mon site. S&#x27;il manque une information, demande-la-moi.</pre></details></div></section>
+<section><h2>3. La mosaïque de pixels</h2><iframe src="page.html?effet=mosaique&amp;auto=1" title="Démo : La mosaïque de pixels" loading="lazy"></iframe>
+<div class="barre"><button type="button">Copier le prompt</button><a href="page.html?effet=mosaique" target="_blank">Essayer en grand</a><details><summary>Lire le prompt</summary><pre>Ajoute une transition entre les pages de mon site, dans le style « La mosaïque de pixels ».
+
+MES INFORMATIONS (à remplir)
+- Mon site : [HTML SIMPLE, WORDPRESS, NEXT, AUTRE]
+- Mes couleurs, 3 à 5 : [COULEURS]
+
+L&#x27;EFFET
+La page se casse en pixels, et ils se remettent en place pour former la suivante.
+Un canvas couvre l&#x27;écran avec des carrés d&#x27;environ 24 px, chacun d&#x27;une de mes couleurs, au hasard. Au clic, ils apparaissent de la droite vers la gauche en 0,85 s, avec un bord irrégulier : quelques carrés partent en avance, d&#x27;autres en retard, chacun en fondu court.
+Sur la page d&#x27;arrivée, ils disparaissent dans le même sens, en 0,85 s.
+
+RÈGLES
+- La transition a deux moitiés : la page de départ se couvre au clic, puis la page d&#x27;arrivée se découvre. La page d&#x27;arrivée ne doit jamais s&#x27;afficher un instant avant d&#x27;être couverte.
+- JavaScript et CSS simples, sans bibliothèque. Site à plusieurs pages : garde la vraie navigation et retiens le passage avec sessionStorage, dans un script du &lt;head&gt;. Site en React, Next ou Vue : couvre, change de page avec le routeur, puis découvre.
+- Seulement sur les liens internes. Ne touche pas aux ancres, aux liens externes, aux téléchargements, ni aux clics avec Cmd, Ctrl ou Maj.
+- Le bouton Retour marche, et aucune couche ne reste bloquée à l&#x27;écran. Si le script échoue, le lien ouvre quand même la page.
+- Avec « prefers-reduced-motion », aucune animation : la page change normalement.
+- Même effet sur ordinateur et à 375 px de large.
+- Ne change rien d&#x27;autre sur mon site. S&#x27;il manque une information, demande-la-moi.</pre></details></div></section>
+<section><h2>4. Le bloc de couleur</h2><iframe src="page.html?effet=couleur&amp;auto=1" title="Démo : Le bloc de couleur" loading="lazy"></iframe>
+<div class="barre"><button type="button">Copier le prompt</button><a href="page.html?effet=couleur" target="_blank">Essayer en grand</a><details><summary>Lire le prompt</summary><pre>Ajoute une transition entre les pages de mon site, dans le style « Le bloc de couleur ».
+
+MES INFORMATIONS (à remplir)
+- Mon site : [HTML SIMPLE, WORDPRESS, NEXT, AUTRE]
+- La couleur de ma marque : [COULEUR]
+
+L&#x27;EFFET
+La couleur de ma marque traverse l&#x27;écran, et chaque clic paraît rapide.
+Au clic, un grand bloc uni, penché de 18 degrés, traverse de gauche à droite en 0,7 s. Deux bandes fines de la même couleur courent devant lui.
+Sur la page d&#x27;arrivée, le bloc continue dans le même sens et sort par la droite en 0,75 s, avec deux bandes fines derrière lui. La direction ne s&#x27;inverse jamais.
+
+RÈGLES
+- La transition a deux moitiés : la page de départ se couvre au clic, puis la page d&#x27;arrivée se découvre. La page d&#x27;arrivée ne doit jamais s&#x27;afficher un instant avant d&#x27;être couverte.
+- JavaScript et CSS simples, sans bibliothèque. Site à plusieurs pages : garde la vraie navigation et retiens le passage avec sessionStorage, dans un script du &lt;head&gt;. Site en React, Next ou Vue : couvre, change de page avec le routeur, puis découvre.
+- Seulement sur les liens internes. Ne touche pas aux ancres, aux liens externes, aux téléchargements, ni aux clics avec Cmd, Ctrl ou Maj.
+- Le bouton Retour marche, et aucune couche ne reste bloquée à l&#x27;écran. Si le script échoue, le lien ouvre quand même la page.
+- Avec « prefers-reduced-motion », aucune animation : la page change normalement.
+- Même effet sur ordinateur et à 375 px de large.
+- Ne change rien d&#x27;autre sur mon site. S&#x27;il manque une information, demande-la-moi.</pre></details></div></section>
+<section><h2>5. La fenêtre</h2><iframe src="page.html?effet=fenetre&amp;auto=1" title="Démo : La fenêtre" loading="lazy"></iframe>
+<div class="barre"><button type="button">Copier le prompt</button><a href="page.html?effet=fenetre" target="_blank">Essayer en grand</a><details><summary>Lire le prompt</summary><pre>Ajoute une transition entre les pages de mon site, dans le style « La fenêtre ».
+
+MES INFORMATIONS (à remplir)
+- Mon site : [HTML SIMPLE, WORDPRESS, NEXT, AUTRE]
+- La couleur autour de la fenêtre : [COULEUR, ou presque noir #0D0E12]
+
+L&#x27;EFFET
+La page suivante arrive dans une petite fenêtre, qui grandit jusqu&#x27;à prendre tout l&#x27;écran.
+Au clic, l&#x27;ancienne page glisse vers le haut de 14 % et s&#x27;éteint dans la couleur choisie, en 0,5 s.
+Sur la page d&#x27;arrivée, une petite fenêtre aux coins arrondis s&#x27;ouvre au centre (42 % de la largeur, 24 % de la hauteur). On voit la nouvelle page à travers. Elle reste un court instant, puis grandit jusqu&#x27;à remplir l&#x27;écran, 1,35 s en tout, et ses coins deviennent droits.
+
+RÈGLES
+- La transition a deux moitiés : la page de départ se couvre au clic, puis la page d&#x27;arrivée se découvre. La page d&#x27;arrivée ne doit jamais s&#x27;afficher un instant avant d&#x27;être couverte.
+- JavaScript et CSS simples, sans bibliothèque. Site à plusieurs pages : garde la vraie navigation et retiens le passage avec sessionStorage, dans un script du &lt;head&gt;. Site en React, Next ou Vue : couvre, change de page avec le routeur, puis découvre.
+- Seulement sur les liens internes. Ne touche pas aux ancres, aux liens externes, aux téléchargements, ni aux clics avec Cmd, Ctrl ou Maj.
+- Le bouton Retour marche, et aucune couche ne reste bloquée à l&#x27;écran. Si le script échoue, le lien ouvre quand même la page.
+- Avec « prefers-reduced-motion », aucune animation : la page change normalement.
+- Même effet sur ordinateur et à 375 px de large.
+- Ne change rien d&#x27;autre sur mon site. S&#x27;il manque une information, demande-la-moi.</pre></details></div></section>
+</main><script>document.querySelectorAll("button").forEach(function(b){b.onclick=function(){var t=b.parentNode.querySelector("pre").textContent;function ok(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier le prompt"},1800)}
+function vieux(){var z=document.createElement("textarea");z.value=t;document.body.appendChild(z);z.select();document.execCommand("copy");z.remove();ok()}navigator.clipboard?navigator.clipboard.writeText(t).then(ok,vieux):vieux()}})</script></body></html>
